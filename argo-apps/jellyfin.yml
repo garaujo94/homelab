@@ -13,7 +13,7 @@ spec:
     path: apps/jellyfin
   destination:
     server: "https://kubernetes.default.svc"
-    namespace: default
+    namespace: jellyfin
   syncPolicy:
     automated:
       prune: true
