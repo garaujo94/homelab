@@ -3,6 +3,12 @@
 jellyfin:
   replicaCount: 1
 
+  # SQLite = um escritor só. O default do chart (RollingUpdate) sobe o pod novo
+  # antes de matar o antigo, e os dois montam o mesmo PVC RWO -> dois processos
+  # migrando/gravando o mesmo jellyfin.db (trava o startup).
+  deploymentStrategy:
+    type: Recreate
+
   image:
     pullPolicy: IfNotPresent
 
